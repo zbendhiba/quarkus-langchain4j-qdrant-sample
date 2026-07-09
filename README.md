@@ -12,7 +12,7 @@ At startup, the application ingests the following banking catalog documents into
 ## Start Qdrant
 
 ```bash
-podman run -d -p 6334:6334 -p 6333:6333 qdrant/qdrant:v1.17.0
+podman run -d -p 6334:6334 -p 6333:6333 qdrant/qdrant:v1.18.0
 ```
 
 ## Create a collection
@@ -30,16 +30,11 @@ curl -X PUT http://localhost:6333/collections/my-collection \
 
 ## Run the application
 
-### JVM mode
-
-```bash
-mvn quarkus:dev -Pmvnpm
-```
 
 ### Native mode
 
 ```bash
-mvn package -Pnative,mvnpm -DskipTests
+mvn package -Pnative -DskipTests
 ./target/quarkus-langchain4j-sample-qdrant-1.0-SNAPSHOT-runner
 ```
 
